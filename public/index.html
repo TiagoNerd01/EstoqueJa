@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EstoqueJá | Controle de Estoque</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/app.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+            <h1>Estoque<span>Já</span></h1>
+            <p>Controle inteligente de estoque</p>
+
+            <nav>
+                <a href="#resumo">Início</a>
+                <a href="#categorias">Categorias</a>
+                <a href="#produtos">Produtos</a>
+                <a href="#movimentacoes">Movimentações</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div id="mensagem" class="mensagem" role="status"></div>
+
+        <!-- RESUMO -->
+        <section id="resumo">
+            <h2>Visão geral</h2>
+
+            <div class="cards">
+                <article class="card">
+                    <h3>Total de produtos</h3>
+                    <p id="totalProdutos">0</p>
+                </article>
+
+                <article class="card">
+                    <h3>Unidades em estoque</h3>
+                    <p id="totalUnidades">0</p>
+                </article>
+
+                <article class="card alerta">
+                    <h3>Estoque baixo</h3>
+                    <p id="totalBaixo">0</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- CATEGORIAS -->
+        <section id="categorias" class="painel">
+            <h2>Categorias</h2>
+
+            <form id="categoriaForm">
+                <input type="hidden" id="categoriaId">
+
+                <label for="categoriaNome">Nome</label>
+                <input
+                    type="text"
+                    id="categoriaNome"
+                    required
+                    maxlength="100"
+                    placeholder="Ex: Eletrônicos"
+                >
+
+                <label for="categoriaDescricao">Descrição</label>
+                <input
+                    type="text"
+                    id="categoriaDescricao"
+                    placeholder="Descrição da categoria"
+                >
+
+                <div class="acoes-form">
+                    <button type="submit" id="salvarCategoria">
+                        Cadastrar categoria
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancelarCategoria"
+                        class="secundario"
+                        hidden
+                    >
+                        Cancelar edição
+                    </button>
+                </div>
+            </form>
+
+            <div class="tabela-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Descrição</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaCategorias"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- PRODUTOS -->
+        <section id="produtos" class="painel">
+            <h2>Produtos</h2>
+
+            <form id="produtoForm">
+                <input type="hidden" id="produtoId">
+
+                <label for="produtoNome">Nome do produto</label>
+                <input
+                    type="text"
+                    id="produtoNome"
+                    required
+                    placeholder="Ex: Mouse Gamer"
+                >
+
+                <label for="produtoPreco">Preço (R$)</label>
+                <input
+                    type="number"
+                    id="produtoPreco"
+                    min="0"
+                    step="0.01"
+                    required
+                >
+
+                <label for="produtoQuantidade">Quantidade em estoque</label>
+                <input
+                    type="number"
+                    id="produtoQuantidade"
+                    min="0"
+                    step="1"
+                    required
+                >
+
+                <label for="produtoMinimo">Estoque mínimo</label>
+                <input
+                    type="number"
+                    id="produtoMinimo"
+                    min="0"
+                    step="1"
+                    required
+                >
+
+                <label for="produtoCategoria">Categoria</label>
+                <select id="produtoCategoria" required>
+                    <option value="">Selecione uma categoria</option>
+                </select>
+
+                <div class="acoes-form">
+                    <button type="submit" id="salvarProduto">
+                        Cadastrar produto
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancelarProduto"
+                        class="secundario"
+                        hidden
+                    >
+                        Cancelar edição
+                    </button>
+                </div>
+            </form>
+
+            <div class="filtro">
+                <label>
+                    <input type="checkbox" id="filtroEstoqueBaixo">
+                    Mostrar somente produtos com estoque baixo
+                </label>
+            </div>
+
+            <div class="tabela-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Produto</th>
+                            <th>Categoria</th>
+                            <th>Preço</th>
+                            <th>Estoque</th>
+                            <th>Mínimo</th>
+                            <th>Situação</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaProdutos"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- MOVIMENTAÇÕES -->
+        <section id="movimentacoes" class="painel">
+            <h2>Movimentações</h2>
+
+            <form id="movimentacaoForm">
+
+                <label for="movimentacaoProduto">Produto</label>
+                <select id="movimentacaoProduto" required>
+                    <option value="">Selecione um produto</option>
+                </select>
+
+                <label for="movimentacaoTipo">Tipo</label>
+                <select id="movimentacaoTipo" required>
+                    <option value="">Selecione</option>
+                    <option value="entrada">Entrada</option>
+                    <option value="saida">Saída</option>
+                </select>
+
+                <label for="movimentacaoQuantidade">Quantidade</label>
+                <input
+                    type="number"
+                    id="movimentacaoQuantidade"
+                    min="1"
+                    step="1"
+                    required
+                >
+
+                <button type="submit">Registrar movimentação</button>
+            </form>
+
+            <h3>Histórico de movimentações</h3>
+
+            <div class="tabela-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Produto</th>
+                            <th>Tipo</th>
+                            <th>Quantidade</th>
+                            <th>Data</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaMovimentacoes"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>EstoqueJá — Sistema de controle de estoque</p>
+    </footer>
+
+</body>
+</html>
